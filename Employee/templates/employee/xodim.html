@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Xodim: {{xodim.id}} - {{xodim.name}}</h3>
+    <p>Yoshi: {{xodim.age}}</p>
+    <p>Lavozimi: {{xodim.position}} at   --{{xodim.department}} Department--</p>
+    <p>Maoshi: {{xodim.salary}}</p>
+    <p>Shahari: {{xodim.city}}</p>
+    <p>Ishga kirgan sanasi:{{xodim.joined_at}}</p><br>
+
+<a href="{% url 'delete' xodim.id %}">Delete</a><br>
+<a href="{% url 'edit' xodim.id %}">Edit</a><br>
+<a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

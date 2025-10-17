@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Hello Word</h1>
+<a href="create/">Create Employee</a><br>
+<a href="search/">Search employe</a><br>
+<a href="{% url "stat" %}">Statistika</a>
+
+<h1>Barcha hodimlar</h1>
+{% for xodim in xodimlar %}
+        <a href="{% url 'xodim' xodim.id %}">
+        <h3>Xodim: {{xodim.id}} - {{xodim.name}}</h3>
+    </a>
+    <p>Yoshi: {{xodim.age}}</p>
+    <p>Lavozimi: {{xodim.position}} at   --{{xodim.department}} Department--</p>
+    <p>Maoshi: {{xodim.salary}}</p>
+    <p>Shahari: {{xodim.city}}</p>
+    <p>Ishga kirgan sanasi:{{xodim.joined_at}}</p><br>
+{% endfor %}
+
+</body>
+</html>

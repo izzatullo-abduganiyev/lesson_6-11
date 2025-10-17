@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form action="{% url 'search' %}">
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" value="{{reqs.name}}">
+        </p>
+
+        <p>
+            <label for="min">Min:</label>
+            <input type="number" name="min" id="min" value="{{reqs.min}}">
+        </p>
+
+        <p>
+            <label for="max">Max:</label>
+            <input type="number" name="max" id="max" value="{{reqs.max}}">
+        </p>
+
+        <p>
+            <label for="position">Position:</label>
+            <input type="text" name="position" id="position" value="{{reqs.position}}">
+        </p>
+        
+        <p>
+            <label for="city">City:</label>
+            <input type="text" name="city" id="city" value="{{reqs.city}}">
+        </p>
+        <button type="submit">Apply</button>
+
+        {% for xodim in xodimlar %}
+            <h3>Xodim: {{xodim.id}} - {{xodim.name}}</h3>
+            <p>Yoshi: {{xodim.age}}</p>
+            <p>Lavozimi: {{xodim.position}} at   --{{xodim.department}} Department--</p>
+            <p>Maoshi: {{xodim.salary}}</p>
+            <p>Shahari: {{xodim.city}}</p>
+            <p>Ishga kirgan sanasi:{{xodim.joined_at}}</p><br>
+            
+            {%empty%}
+                <p>Qidiru v boyicha malumot topilmadi!</p>
+        {% endfor %}
+    </form>
+
+
+</body>
+</html>
